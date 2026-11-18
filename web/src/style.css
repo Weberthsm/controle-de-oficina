@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Tema escuro com tons de laranja */
+@theme {
+  --color-fundo: #0e0e10;
+  --color-superficie: #17171a;
+  --color-superficie-2: #1f1f23;
+  --color-superficie-3: #2a2a30;
+  --color-borda: #303036;
+  --color-texto: #f4f4f5;
+  --color-suave: #a1a1aa;
+  --color-laranja: #ff7a1a;
+  --color-laranja-claro: #ffa04d;
+  --color-laranja-escuro: #d9600a;
+  --color-perigo: #f05252;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply min-h-screen bg-fundo font-sans text-[15px] leading-normal text-texto antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-laranja-claro;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-borda bg-superficie-3 px-4 py-2 font-semibold text-texto no-underline transition-colors hover:border-laranja disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primario {
+    @apply border-laranja bg-laranja text-[#1a0d00] hover:border-laranja-claro hover:bg-laranja-claro;
+  }
+  .btn-perigo {
+    @apply border-perigo/50 bg-transparent text-red-300 hover:border-perigo hover:bg-perigo/10;
+  }
+  .btn-whats {
+    @apply border-[#1d7a45] bg-[#1d7a45] text-white hover:border-[#24935a] hover:bg-[#24935a];
+  }
+  .btn-sm {
+    @apply min-h-8 px-2.5 py-1 text-[0.82rem];
+  }
+  .campo {
+    @apply min-h-[42px] w-full rounded-lg border border-borda bg-fundo px-3 py-2 text-base text-texto outline-none placeholder:text-zinc-500 focus:border-laranja focus:ring-3 focus:ring-laranja/15;
+  }
+  .campo-invalido {
+    @apply border-perigo;
+  }
+  .campo-placa {
+    @apply font-mono tracking-wider uppercase;
+  }
+  .rotulo {
+    @apply text-sm font-semibold text-suave;
+  }
+  .bloco {
+    @apply mb-4 rounded-xl border border-borda bg-superficie p-4;
+  }
+  .titulo-bloco {
+    @apply mb-3 text-xs font-semibold tracking-wider text-suave uppercase;
+  }
+  .vazio {
+    @apply px-2 py-4 text-center text-sm text-suave;
+  }
+  .aviso {
+    @apply mb-3.5 rounded-lg border border-laranja/50 bg-laranja/15 px-3.5 py-3;
+  }
+  .aviso-perigo {
+    @apply mb-3.5 rounded-lg border border-perigo/50 bg-perigo/10 px-3.5 py-3;
+  }
+  .erro-campo {
+    @apply text-[0.8rem] text-red-300;
+  }
+}
