@@ -1,11 +1,21 @@
 import { ValidationError, ValidationPipe } from '@nestjs/common';
 import { requisicaoInvalida } from './erros';
 
-/** Escolhe uma mensagem por campo, dando prioridade à de "campo obrigatório" */
+/**
+ * Escolhe uma mensagem por campo: primeiro "campo obrigatório", depois erro de tipo
+ * (ex.: texto onde se espera número) e só então os limites (mínimo, máximo).
+ */
 function mensagemDoCampo(erro: ValidationError): string | undefined {
   const restricoes = erro.constraints ?? {};
   if (restricoes.whitelistValidation) return `O campo "${erro.property}" não é permitido.`;
-  return restricoes.isDefined ?? restricoes.isNotEmpty ?? Object.values(restricoes)[0];
+  return (
+    restricoes.isDefined ??
+    restricoes.isNotEmpty ??
+    restricoes.isNumber ??
+    restricoes.isInt ??
+    restricoes.isString ??
+    Object.values(restricoes)[0]
+  );
 }
 
 function coletarErros(erros: ValidationError[], prefixo = '', saida: Record<string, string> = {}) {

@@ -5,3 +5,5 @@ dist/
 .env.*
 !.env.example
 .claude/
+tests/playwright-report/
+tests/test-results/

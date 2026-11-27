@@ -155,4 +155,16 @@ As rotas de **Orçamento do cliente** (`/api/publico/orcamentos/...`) não preci
 
 ## Testes
 
-Seguindo o prompt do projeto, não há testes automatizados.
+Os testes automatizados ficam em `tests/` (Playwright + TypeScript), com duas camadas: **API** (`*.api.spec.ts`) e **E2E de tela** (`*.web.spec.ts`). A primeira história automatizada é a **US02 — Abertura da OS e lançamento de itens**.
+
+```bash
+# uma vez: navegador usado nos testes de tela
+npm run instalar-navegador --prefix tests
+
+# todas as suítes (sobe API e front se não estiverem no ar)
+npm test
+```
+
+Também há `npm run test:api` e `npm run test:e2e`. O relatório HTML abre com `npm run report --prefix tests`.
+
+Cada teste cria a própria massa pela API (veículo com placa aleatória e OS nova), então os testes são independentes entre si e dos dados de teste. Convenções em [CLAUDE.md](CLAUDE.md).

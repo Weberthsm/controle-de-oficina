@@ -4,7 +4,10 @@
   "private": true,
   "description": "Controle de Oficina — Ordens de Serviço (Vue 3 + NestJS)",
   "scripts": {
-    "instalar": "npm install && npm install --prefix api && npm install --prefix web",
+    "instalar": "npm install && npm install --prefix api && npm install --prefix web && npm install --prefix tests",
+    "test": "npm test --prefix tests",
+    "test:api": "npm run test:api --prefix tests",
+    "test:e2e": "npm run test:e2e --prefix tests",
     "dev": "concurrently -k -n api,web -c yellow,cyan \"npm run start:dev --prefix api\" \"npm run dev --prefix web\"",
     "dev:api": "npm run start:dev --prefix api",
     "dev:web": "npm run dev --prefix web",

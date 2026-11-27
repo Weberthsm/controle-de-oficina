@@ -1,0 +1,19 @@
+{
+  "name": "oficina-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes automatizados do Controle de Oficina (Playwright: API e E2E)",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=web",
+    "report": "playwright show-report",
+    "verificar-tipos": "tsc --noEmit",
+    "instalar-navegador": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
