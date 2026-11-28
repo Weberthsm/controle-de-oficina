@@ -8,3 +8,4 @@ dist/
 tests/playwright-report/
 tests/test-results/
 .wiki/
+CLAUDE.md
