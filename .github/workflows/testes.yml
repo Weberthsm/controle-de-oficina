@@ -1,0 +1,87 @@
+name: Testes
+
+# Roda as suítes de API e E2E (Playwright) em todo pull request para a main.
+# Também pode ser disparado à mão pela aba Actions.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo pull request cancela a execução anterior
+concurrency:
+  group: testes-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: API e E2E (Playwright)
+    # ubuntu-22.04: o MongoDB 7 do mongodb-memory-server tem binário oficial para esta versão
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      CI: true
+      # Binário do MongoDB fora do node_modules, para reaproveitar entre execuções
+      MONGOMS_DOWNLOAD_DIR: ${{ github.workspace }}/.cache/mongodb-binaries
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            api/package-lock.json
+            web/package-lock.json
+            tests/package-lock.json
+
+      - name: Reaproveitar o binário do MongoDB
+        uses: actions/cache@v4
+        with:
+          path: .cache/mongodb-binaries
+          key: mongodb-${{ runner.os }}-${{ hashFiles('api/package-lock.json') }}
+
+      - name: Instalar dependências da API
+        run: npm ci --prefix api
+
+      - name: Instalar dependências do front-end
+        run: npm ci --prefix web
+
+      - name: Instalar dependências dos testes
+        run: npm ci --prefix tests
+
+      - name: Reaproveitar o navegador do Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('tests/package-lock.json') }}
+
+      - name: Instalar o Chromium e as dependências do sistema
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+
+      # O playwright.config.ts sobe a API e o front (webServer) antes dos testes
+      - name: Rodar os testes de API e E2E
+        working-directory: tests
+        run: npx playwright test
+
+      - name: Publicar o relatório HTML
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: tests/playwright-report/
+          retention-days: 14
+
+      - name: Publicar traces e prints das falhas
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-das-falhas
+          path: tests/test-results/
+          retention-days: 14
