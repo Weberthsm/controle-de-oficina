@@ -9,10 +9,11 @@ Monorepo da aplicação de Ordens de Serviço para oficinas mecânicas (projeto 
 | `api/` | API NestJS 11 + TypeScript, MongoDB em memória, JWT via middleware, Swagger. Regras de negócio em `api/src/common/regras-negocio.ts` |
 | `web/` | Front-end Vue 3 + Vite + TypeScript + Tailwind, Vue Router, Pinia e Axios |
 | `tests/` | Testes automatizados com Playwright + TypeScript (camadas de API e E2E), com `package.json` próprio |
-| `docs/` | Prompt do projeto (`PROMPT-OFICINA.md`) e regras de negócio (`REGRAS-DE-NEGOCIO.md`) |
+| `docs/` | Requisitos (`PROMPT-OFICINA.md`) e regras de negócio (`REGRAS-DE-NEGOCIO.md`) |
+| `docs/wiki/` | Gerador das páginas da wiki (`npm run wiki:gerar`); edite os dados aqui, não direto na wiki |
 | `.github/workflows/` | CI no GitHub Actions: `testes.yml` roda as suítes de API e E2E em todo pull request para a `main` |
 
-As User Stories, condições e casos de teste ficam na wiki: https://github.com/Weberthsm/controle-de-oficina/wiki
+As User Stories, condições e casos de teste ficam na wiki: https://github.com/Weberthsm/controle-de-oficina/wiki. Ao automatizar uma US, registre-a em `docs/wiki/automacao.mjs`, gere e publique a wiki (passo a passo em `docs/wiki/README.md`).
 
 ## Fluxo de trabalho
 

@@ -4,7 +4,7 @@
 
 Aplicação web para oficinas mecânicas registrarem as **Ordens de Serviço (OS)** dos veículos atendidos e acompanharem cada OS desde a chegada do veículo até a entrega ao cliente.
 
-Projeto de portfólio pessoal, desenvolvido a partir do prompt em [docs/PROMPT-OFICINA.md](docs/PROMPT-OFICINA.md).
+Projeto de portfólio pessoal. Os requisitos estão em [docs/PROMPT-OFICINA.md](docs/PROMPT-OFICINA.md) e a documentação de testes na [wiki](https://github.com/Weberthsm/controle-de-oficina/wiki).
 
 ## O que a aplicação faz
 

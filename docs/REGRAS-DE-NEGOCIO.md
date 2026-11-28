@@ -2,7 +2,7 @@
 
 Regras implementadas na aplicação, numeradas para rastreabilidade com os testes (`RN-NN.M`).
 
-- **Origem:** [PROMPT-OFICINA.md](PROMPT-OFICINA.md)
+- **Requisitos:** [PROMPT-OFICINA.md](PROMPT-OFICINA.md)
 - **No código:** as regras ficam na API, que é a única fonte de validação. O front-end só exibe as mensagens que a API devolve.
 
 | Onde | Arquivo |
@@ -89,7 +89,7 @@ Regras implementadas na aplicação, numeradas para rastreabilidade com os teste
 | RN-05.10 | O link é um código aleatório longo; só o resumo (hash) do código fica gravado | 404 — "Link de orçamento não encontrado." |
 | RN-05.11 | A página pública aceita no máximo 20 requisições por minuto por endereço IP (configurável em `LIMITE_TENTATIVAS`) | 429 — "Muitas tentativas. Aguarde um minuto e tente de novo." |
 
-## Regras técnicas (definidas no prompt)
+## Regras técnicas
 
 | Regra | Descrição |
 |---|---|

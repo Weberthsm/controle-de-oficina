@@ -7,3 +7,4 @@ dist/
 .claude/
 tests/playwright-report/
 tests/test-results/
+.wiki/
