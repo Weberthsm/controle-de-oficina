@@ -19,6 +19,7 @@ Projeto de portfólio pessoal, desenvolvido a partir do prompt em [docs/PROMPT-O
 |---|---|
 | Front-end (`web/`) | Vue 3 (Composition API, `<script setup>`), Vite, TypeScript, Tailwind CSS 4, Vue Router, Pinia, Axios (com interceptors) |
 | API (`api/`) | NestJS 11, TypeScript, MongoDB em memória (`mongodb-memory-server` + Mongoose), JWT (via middleware), Swagger / OpenAPI 3, class-validator |
+| Testes (`tests/`) | Playwright + TypeScript, camadas de API e E2E, padrão actions + fixtures |
 
 A API é organizada em módulos por domínio. Cada módulo tem seu controller, service e DTOs:
 
@@ -33,6 +34,16 @@ api/src/
 └── common/      regras de negócio, validadores e formato dos erros
 ```
 
+Os testes seguem a mesma divisão por módulo:
+
+```
+tests/
+├── support/fixtures.ts           fixtures token, api e app
+├── auth/{actions,data}/          sessão e login
+├── veiculos/{actions,data}/      cadastro de veículo com placa aleatória
+└── ordens/{actions,data,api,web}/  US02: abertura da OS, itens e desconto
+```
+
 ## Como instalar
 
 Pré-requisito: **Node.js 20 ou superior** (com npm).
@@ -41,7 +52,7 @@ Pré-requisito: **Node.js 20 ou superior** (com npm).
 npm run instalar
 ```
 
-Esse comando instala as dependências da raiz, da API e do front-end. Na primeira instalação, o `mongodb-memory-server` baixa o binário do MongoDB (cerca de 100 MB), por isso pode levar alguns minutos.
+Esse comando instala as dependências da raiz, da API, do front-end e dos testes. Na primeira instalação, o `mongodb-memory-server` baixa o binário do MongoDB (cerca de 100 MB), por isso pode levar alguns minutos.
 
 ## Como executar
 
@@ -155,16 +166,74 @@ As rotas de **Orçamento do cliente** (`/api/publico/orcamentos/...`) não preci
 
 ## Testes
 
-Os testes automatizados ficam em `tests/` (Playwright + TypeScript), com duas camadas: **API** (`*.api.spec.ts`) e **E2E de tela** (`*.web.spec.ts`). A primeira história automatizada é a **US02 — Abertura da OS e lançamento de itens**.
+Os testes automatizados ficam em `tests/` (Playwright + TypeScript), com duas camadas:
+
+| Camada | Projeto do Playwright | Arquivos | O que faz |
+|---|---|---|---|
+| API | `api` | `*.api.spec.ts` | Chama a API direto (`http://localhost:3000`), sem navegador |
+| E2E de tela | `web` | `*.web.spec.ts` | Abre o front-end (`http://localhost:5173`) no Chromium |
+
+A primeira história automatizada é a **US02 — Abertura da OS e lançamento de itens** (36 testes de API e 12 de tela).
+
+### Preparar (uma vez)
 
 ```bash
-# uma vez: navegador usado nos testes de tela
-npm run instalar-navegador --prefix tests
+# dependências (inclui a pasta tests/)
+npm run instalar
 
-# todas as suítes (sobe API e front se não estiverem no ar)
-npm test
+# navegador usado nos testes de tela (Chromium, cerca de 150 MB)
+npm run instalar-navegador --prefix tests
 ```
 
-Também há `npm run test:api` e `npm run test:e2e`. O relatório HTML abre com `npm run report --prefix tests`.
+### Rodar
 
-Cada teste cria a própria massa pela API (veículo com placa aleatória e OS nova), então os testes são independentes entre si e dos dados de teste. Convenções em [CLAUDE.md](CLAUDE.md).
+Na raiz do projeto:
+
+| Comando | O que roda |
+|---|---|
+| `npm test` | Todas as suítes (API e tela) |
+| `npm run test:api` | Só os testes de API |
+| `npm run test:e2e` | Só os testes de tela |
+
+Dentro de `tests/` dá para usar o Playwright direto:
+
+```bash
+cd tests
+
+# um arquivo
+npx playwright test ordens/api/itens-os.api.spec.ts
+
+# testes cujo título contém um texto
+npx playwright test -g "desconto"
+
+# testes de tela com o navegador visível
+npx playwright test --project=web --headed
+
+# modo interativo (escolher, rodar e acompanhar cada teste)
+npx playwright test --ui
+```
+
+### API e front durante os testes
+
+Não é preciso subir nada antes. O `playwright.config.ts` verifica se a API (`/api/health`) e o front estão no ar:
+
+- **Se não estiverem**, sobe os dois sozinho e encerra ao terminar.
+- **Se já estiverem** (por exemplo, com `npm run dev` aberto), usa os que estão rodando.
+
+Para apontar para outro endereço, use as variáveis `API_URL` e `WEB_URL`. Se a API rodar com usuário ou senha diferentes do padrão, informe também `USUARIO_DEMO` e `SENHA_DEMO`.
+
+### Resultados
+
+- O terminal mostra cada teste e o resumo no fim.
+- O relatório HTML fica em `tests/playwright-report/` e abre com `npm run report --prefix tests`.
+- Quando um teste falha, o trace (passo a passo com telas e chamadas) e o print ficam em `tests/test-results/`. Para abrir: `npx playwright show-trace <caminho do trace.zip>`.
+
+### Independência dos testes
+
+Cada teste cria a própria massa pela API (veículo com placa aleatória começando com `T` e uma OS nova). Assim:
+
+- nenhum teste depende de outro nem dos dados de teste carregados pela API;
+- os testes rodam em paralelo (por padrão, um processo por núcleo do computador) e em qualquer ordem;
+- não é preciso reiniciar a API entre uma execução e outra.
+
+Convenções de escrita (actions, fixtures, nomes de arquivo) em [CLAUDE.md](CLAUDE.md).
