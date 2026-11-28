@@ -249,5 +249,3 @@ Cada teste cria a própria massa pela API (veículo com placa aleatória começa
 - nenhum teste depende de outro nem dos dados de teste carregados pela API;
 - os testes rodam em paralelo (por padrão, um processo por núcleo do computador) e em qualquer ordem;
 - não é preciso reiniciar a API entre uma execução e outra.
-
-Convenções de escrita (actions, fixtures, nomes de arquivo) em [CLAUDE.md](CLAUDE.md).
