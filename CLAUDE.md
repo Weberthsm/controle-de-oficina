@@ -10,8 +10,13 @@ Monorepo da aplicação de Ordens de Serviço para oficinas mecânicas (projeto 
 | `web/` | Front-end Vue 3 + Vite + TypeScript + Tailwind, Vue Router, Pinia e Axios |
 | `tests/` | Testes automatizados com Playwright + TypeScript (camadas de API e E2E), com `package.json` próprio |
 | `docs/` | Prompt do projeto (`PROMPT-OFICINA.md`) e regras de negócio (`REGRAS-DE-NEGOCIO.md`) |
+| `.github/workflows/` | CI no GitHub Actions: `testes.yml` roda as suítes de API e E2E em todo pull request para a `main` |
 
 As User Stories, condições e casos de teste ficam na wiki: https://github.com/Weberthsm/controle-de-oficina/wiki
+
+## Fluxo de trabalho
+
+Mudanças entram na `main` sempre por pull request: crie uma branch, envie e abra o PR. O CI (`testes.yml`) roda só em pull request, não em push direto na `main`.
 
 ## Comandos
 

@@ -1,5 +1,7 @@
 # Controle de Oficina
 
+[![Testes](https://github.com/Weberthsm/controle-de-oficina/actions/workflows/testes.yml/badge.svg?event=pull_request)](https://github.com/Weberthsm/controle-de-oficina/actions/workflows/testes.yml)
+
 Aplicação web para oficinas mecânicas registrarem as **Ordens de Serviço (OS)** dos veículos atendidos e acompanharem cada OS desde a chegada do veículo até a entrega ao cliente.
 
 Projeto de portfólio pessoal, desenvolvido a partir do prompt em [docs/PROMPT-OFICINA.md](docs/PROMPT-OFICINA.md).
@@ -227,6 +229,18 @@ Para apontar para outro endereço, use as variáveis `API_URL` e `WEB_URL`. Se a
 - O terminal mostra cada teste e o resumo no fim.
 - O relatório HTML fica em `tests/playwright-report/` e abre com `npm run report --prefix tests`.
 - Quando um teste falha, o trace (passo a passo com telas e chamadas) e o print ficam em `tests/test-results/`. Para abrir: `npx playwright show-trace <caminho do trace.zip>`.
+
+### Integração contínua (GitHub Actions)
+
+O workflow [`.github/workflows/testes.yml`](.github/workflows/testes.yml) roda as duas suítes **em todo pull request para a `main`**. Também pode ser disparado à mão na aba **Actions → Testes → Run workflow**.
+
+O que ele faz:
+
+1. Instala as dependências da API, do front-end e dos testes (com cache do npm, do binário do MongoDB e do Chromium).
+2. Roda `npx playwright test`, que sobe a API e o front e executa os testes de API e de tela.
+3. Publica o relatório HTML como artefato (`relatorio-playwright`). Se houver falha, publica também os traces e prints (`resultados-das-falhas`).
+
+No CI, cada teste que falha é repetido até 2 vezes antes de ser considerado falho, e as falhas aparecem marcadas direto no pull request. O resultado fica na aba **Checks** do pull request e na aba **Actions** do repositório.
 
 ### Independência dos testes
 
